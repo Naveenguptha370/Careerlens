@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Builds
+dist/
+build/
+*.tsbuildinfo
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# SQLite databases
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+prisma/*.db
+prisma/*.db-*
+
+# Uploaded resumes (private storage)
+uploads/*
+!uploads/.gitkeep
+
+# Generated Prisma client (regenerated via npm run prisma:generate)
+# server/src/generated/
+
+# Logs & Coverage
+logs/
+*.log
+npm-debug.log*
+coverage/
+playwright-report/
+test-results/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
