@@ -7,6 +7,8 @@ import { env } from './config/env.js';
 import { prisma } from './config/prisma.js';
 import { openApiSpec } from './config/swagger.js';
 import { apiLimiter } from './middleware/rateLimit.js';
+import { requestIdMiddleware } from './middleware/requestId.js';
+import { additionalSecurityHeaders } from './middleware/securityHeaders.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { sendError, sendSuccess } from './utils/apiResponse.js';
 
@@ -27,7 +29,9 @@ import adminRoutes from './routes/admin.routes.js';
 export const app = express();
 
 app.set('trust proxy', 1);
+app.use(requestIdMiddleware);
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
+app.use(additionalSecurityHeaders);
 app.use(
   cors({
     origin: [env.CLIENT_URL, 'http://localhost:5173', 'http://localhost:4173'],
