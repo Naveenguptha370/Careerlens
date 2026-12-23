@@ -35,6 +35,7 @@ const navGroups = [
     label: 'Prep & Insights',
     items: [
       { to: '/interviews', label: 'Interviews', icon: MessageSquare },
+      { to: '/career-intelligence', label: 'Intelligence Hub', icon: Sparkles },
       { to: '/analytics', label: 'Analytics', icon: BarChart3 },
       { to: '/notifications', label: 'Notifications', icon: Bell },
       { to: '/profile', label: 'Profile', icon: User },

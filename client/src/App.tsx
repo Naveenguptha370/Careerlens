@@ -14,6 +14,7 @@ import { ApplicationDetailPage, ApplicationsPage, ApplicationTimelinePage } from
 import { JobDiscoveryPage, SavedJobsPage } from '@/pages/JobPages';
 import { InterviewsPage, MockInterviewPage } from '@/pages/InterviewPages';
 import { AnalyticsPage } from '@/pages/AnalyticsPage';
+import { CareerIntelligencePage } from '@/pages/CareerIntelligencePage';
 import { NotificationsPage, ProfilePage, SettingsPage } from '@/pages/AccountPages';
 import { AdminAnalyticsPage, AdminDashboardPage, AdminUsersPage } from '@/pages/AdminPages';
 import { Skeleton } from '@/components/ui';
@@ -76,6 +77,7 @@ export function App() {
           <Route path="/interviews" element={<InterviewsPage />} />
           <Route path="/interviews/:id/mock" element={<MockInterviewPage />} />
           <Route path="/analytics" element={<AnalyticsPage />} />
+          <Route path="/career-intelligence" element={<CareerIntelligencePage />} />
           <Route path="/notifications" element={<NotificationsPage />} />
           <Route path="/settings" element={<SettingsPage />} />
 
