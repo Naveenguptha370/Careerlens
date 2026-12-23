@@ -24,7 +24,8 @@
     "prisma:studio": "prisma studio",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "loc": "node scripts/count-loc.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.51.1",
