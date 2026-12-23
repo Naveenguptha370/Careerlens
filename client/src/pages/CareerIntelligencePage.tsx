@@ -1,5 +1,6 @@
 import { CoverLetterBuilder } from '@/components/CoverLetterBuilder';
 import { LearningRoadmapPanel } from '@/components/LearningRoadmapPanel';
+import { OfferComparisonCard } from '@/components/OfferComparisonCard';
 import { SkillGapMatrixCard } from '@/components/SkillGapMatrixCard';
 
 export function CareerIntelligencePage() {
@@ -16,6 +17,7 @@ export function CareerIntelligencePage() {
         <CoverLetterBuilder />
         <LearningRoadmapPanel />
       </div>
+      <OfferComparisonCard />
     </div>
   );
 }
