@@ -50,6 +50,10 @@ npm run build
 
 ## Documentation
 
+- [Architecture Overview](docs/ARCHITECTURE.md)
+- [Career Intelligence & Tools API](docs/API_CAREER_INTELLIGENCE.md)
+- [Security Controls](docs/SECURITY.md)
+- [Testing Guide](docs/TESTING.md)
 - [SQLite Backup & Restore Guide](docs/BACKUP_RESTORE.md)
 - OpenAPI documentation served live at `/api/docs`
 - Environment variables documented in [`.env.example`](.env.example)
