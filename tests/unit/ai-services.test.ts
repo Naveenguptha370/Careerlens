@@ -2,6 +2,10 @@ import { describe, it, expect } from 'vitest';
 import { extractStructuredResume } from '../../server/src/services/resumeParser.service.js';
 import { analyzeResumeContent } from '../../server/src/ai/resumeScoring.service.js';
 import { matchResumeToJob } from '../../server/src/ai/jobMatching.service.js';
+import {
+  generateInterviewQuestions,
+  reviewInterviewAnswer,
+} from '../../server/src/ai/interviewGenerator.service.js';
 
 describe('Resume Parser & AI Services (Deterministic Demo Mode)', () => {
   const sampleResume = `
@@ -60,5 +64,47 @@ B.Tech in Computer Science
     expect(result.data.missingSkills).toContain('Docker');
     expect(result.data.missingSkills).toContain('AWS');
     expect(result.disclaimer.toLowerCase()).toContain('does not guarantee');
+  });
+
+  it('generates bounded interview questions in deterministic demo mode', async () => {
+    const res = await generateInterviewQuestions({
+      role: 'Backend Engineer',
+      company: 'Acme Labs',
+      type: 'MIXED',
+      count: 4,
+    });
+    expect(res.isDemoMode).toBe(true);
+    expect(res.questions).toHaveLength(4);
+    expect(res.questions[0].question).toContain('Backend Engineer');
+    for (const q of res.questions) {
+      expect(q.sampleGuidance.length).toBeGreaterThan(0);
+    }
+
+    const clamped = await generateInterviewQuestions({
+      role: 'Backend Engineer',
+      type: 'TECHNICAL',
+      count: 1,
+    });
+    expect(clamped.questions.length).toBeGreaterThanOrEqual(3);
+  });
+
+  it('reviews practice interview answers and rewards measurable detail', async () => {
+    const shortRes = await reviewInterviewAnswer({
+      question: 'Describe a production latency fix.',
+      category: 'TECHNICAL',
+      answerText: 'I checked logs and added an index.',
+    });
+    const detailedRes = await reviewInterviewAnswer({
+      question: 'Describe a production latency fix.',
+      category: 'TECHNICAL',
+      answerText:
+        'I profiled the slow PostgreSQL query using EXPLAIN ANALYZE, added a composite index on user_id and created_at, and reduced p95 API latency by 65% across 12,000 daily requests.',
+    });
+
+    expect(shortRes.isDemoMode).toBe(true);
+    expect(detailedRes.isDemoMode).toBe(true);
+    expect(detailedRes.clarityScore).toBeGreaterThan(shortRes.clarityScore);
+    expect(detailedRes.clarityScore).toBeLessThanOrEqual(100);
+    expect(detailedRes.improvements.length).toBeGreaterThan(0);
   });
 });
