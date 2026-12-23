@@ -25,6 +25,7 @@ import interviewRoutes from './routes/interview.routes.js';
 import analyticsRoutes from './routes/analytics.routes.js';
 import notificationRoutes from './routes/notification.routes.js';
 import adminRoutes from './routes/admin.routes.js';
+import careerIntelligenceRoutes from './routes/careerIntelligence.routes.js';
 
 export const app = express();
 
@@ -72,6 +73,7 @@ app.use('/api/interviews', interviewRoutes);
 app.use('/api/analytics', analyticsRoutes);
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/career-intelligence', careerIntelligenceRoutes);
 
 app.use('/api/*', (_req, res) => {
   sendError(res, 404, 'ROUTE_NOT_FOUND', 'The requested API endpoint does not exist.');
